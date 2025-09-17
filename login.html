@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Buy & Sell</title>
+    <link rel="stylesheet" href="login.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🏠 Hostel Buy & Sell</div>
+            <div class="nav-buttons" id="navButtons">
+                <button class="btn btn-primary" id="postItemBtn">📝 Post Item</button>
+                <button class="btn btn-secondary" id="viewItemsBtn">🏠 View Items</button>
+                <div class="user-menu" id="userMenu">
+                    <button class="btn btn-secondary" id="userProfileBtn">
+                        <span id="userNameDisplay">👤 Profile</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <div class="user-avatar">👤</div>
+                            <div>
+                                <div class="user-name" id="dropdownUserName">User</div>
+                                <div class="user-email" id="dropdownUserEmail">user@example.com</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item" id="myItemsBtn">📦 My Items</button>
+                        <button class="dropdown-item" id="myOffersBtn">💰 My Offers</button>
+                        <button class="dropdown-item" id="settingsBtn">⚙️ Settings</button>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item" id="logoutBtn">🚪 Logout</button>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Login/Register Section -->
+        <section id="authSection" class="auth-section">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1 class="auth-title">Welcome to Hostel Buy & Sell</h1>
+                    <p class="auth-subtitle">Connect with your hostel mates to buy and sell items</p>
+                </div>
+                
+                <!-- Login Form -->
+                <div class="auth-form-container" id="loginForm">
+                    <h2 class="form-title">Login</h2>
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label class="form-label">Email or Username</label>
+                            <input type="text" id="loginEmail" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="loginPassword" class="form-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary auth-btn">🔑 Login</button>
+                    </form>
+                    <p class="auth-switch">
+                        Don't have an account? 
+                        <button class="link-btn" id="showRegisterBtn">Sign up here</button>
+                    </p>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-form-container hidden" id="registerForm">
+                    <h2 class="form-title">Create Account</h2>
+                    <form id="registerFormElement">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="registerName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="registerEmail" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="registerPhone" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Room Number</label>
+                            <input type="text" id="registerRoom" class="form-input" placeholder="e.g., A-201" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="registerPassword" class="form-input" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" id="registerConfirmPassword" class="form-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary auth-btn">✨ Create Account</button>
+                    </form>
+                    <p class="auth-switch">
+                        Already have an account? 
+                        <button class="link-btn" id="showLoginBtn">Login here</button>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home Section -->
+        <section id="homeSection" style="display:none;">
+            <!-- ...keep your home section as in your file... -->
+        </section>
+
+        <!-- Post Item Section -->
+        <section id="postItemSection" class="post-item-section" style="display:none;">
+            <!-- ...keep your post item section as in your file... -->
+        </section>
+
+        <!-- My Items Section -->
+        <section id="myItemsSection" class="my-items-section" style="display:none;">
+            <!-- ...keep your my items section as in your file... -->
+        </section>
+    </main>
+
+    <!-- Item Detail Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Item Details</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Make Offer Modal -->
+    <div class="modal" id="offerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Make an Offer</h2>
+                <button class="close-btn" id="closeOfferModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Your Offer (₹)</label>
+                    <input type="number" id="offerAmount" class="form-input" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message (Optional)</label>
+                    <textarea id="offerMessage" class="form-textarea" placeholder="Add a message with your offer..."></textarea>
+                </div>
+                <button class="btn btn-primary" id="submitOffer">Submit Offer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+    <script src="login.js"></script>
+
+    
+</body>
+</html>

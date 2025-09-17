@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Buy & Sell</title>
+    <link rel="stylesheet" href="mainMain.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🏠 Hostel Buy & Sell</div>
+            <div class="nav-buttons">
+                <button class="btn btn-primary" id="postItemBtn">📝 Post Item</button>
+                <button class="btn btn-secondary" id="viewItemsBtn">🏠 View Items</button>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="homeSection">
+            <!-- Search and Filters -->
+            <div class="search-filters">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search for items...">
+                    <div class="suggestions" id="suggestions"></div>
+                </div>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label class="filter-label">Category</label>
+                        <select class="filter-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Books">Books</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Clothes">Clothes</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Condition</label>
+                        <select class="filter-select" id="conditionFilter">
+                            <option value="">All Conditions</option>
+                            <option value="New">New</option>
+                            <option value="Good">Good</option>
+                            <option value="Used">Used</option>
+                            <option value="Old">Old</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Sort By</label>
+                        <select class="filter-select" id="sortFilter">
+                            <option value="newest">Newest First</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Grid -->
+            <div class="items-grid" id="itemsGrid"></div>
+
+            <!-- Recently Viewed Section -->
+            <div class="recently-viewed" id="recentlyViewedSection">
+                <h2 class="section-title">Recently Viewed</h2>
+                <div class="recently-viewed-grid" id="recentlyViewedGrid"></div>
+            </div>
+        </section>
+
+        <!-- Post Item Section -->
+        <section id="postItemSection" class="post-item-section">
+            <h2 class="section-title">Post New Item</h2>
+            <form id="postItemForm">
+                <div class="form-group">
+                    <label class="form-label">Item Photo</label>
+                    <div class="file-upload">
+                        <input type="file" id="itemPhoto" accept="image/*">
+                        <label for="itemPhoto" class="file-upload-label">📷 Choose Photo</label>
+                    </div>
+                    <img id="imagePreview" class="image-preview hidden">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="itemName">Item Name *</label>
+                    <input type="text" id="itemName" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="itemDescription">Description *</label>
+                    <textarea id="itemDescription" class="form-textarea" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="itemPrice">Price (₹) *</label>
+                    <input type="number" id="itemPrice" class="form-input" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="itemCondition">Condition *</label>
+                    <select id="itemCondition" class="form-select" required>
+                        <option value="">Select Condition</option>
+                        <option value="New">New</option>
+                        <option value="Good">Good</option>
+                        <option value="Used">Used</option>
+                        <option value="Old">Old</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="itemCategory">Category *</label>
+                    <select id="itemCategory" class="form-select" required>
+                        <option value="">Select Category</option>
+                        <option value="Books">Books</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Clothes">Clothes</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="contactDetails">Contact Details *</label>
+                    <input type="text" id="contactDetails" class="form-input" placeholder="WhatsApp/Phone/Email" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">📤 Post Item</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Item Detail Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Item Details</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Make Offer Modal -->
+    <div class="modal" id="offerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Make an Offer</h2>
+                <button class="close-btn" id="closeOfferModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Your Offer (₹)</label>
+                    <input type="number" id="offerAmount" class="form-input" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message (Optional)</label>
+                    <textarea id="offerMessage" class="form-textarea" placeholder="Add a message with your offer..."></textarea>
+                </div>
+                <button class="btn btn-primary" id="submitOffer">Submit Offer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="mainMain.js"></script>
+</body>
+</html>
